@@ -1,0 +1,20 @@
+{
+  "name": "open-skydive",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "An interruptible screen agent with bounded visual context and stale-action rejection.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "node bin/skydive.mjs demo",
+    "test": "node --test tests/*.test.mjs",
+    "build:mac": "sh macos/build.sh",
+    "check:mac": "sh macos/test.sh",
+    "offline": "node bin/offline.mjs",
+    "verify": "node bin/verify.mjs"
+  },
+  "exports": "./docs/stream.mjs"
+}

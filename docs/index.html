@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Race a screen agent against a changing UI. Try stale action rejection in your browser. No install, account or screen capture."
+    />
+    <title>Open Skydive · Can a click go stale?</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="./"
+          ><img src="mark.svg" alt="" width="29" height="29" />Open Skydive</a
+        >
+        <nav>
+          <a id="lang" href="?lang=zh">中文</a
+          ><a href="https://github.com/Hangyaun/open-skydive" class="repo">GitHub ↗</a>
+        </nav>
+      </header>
+      <div class="above">
+        <div>
+          <div class="tag" id="tag">INTERACTIVE EXPERIMENT　/　01</div>
+          <h1 id="title">Would you trust that click?</h1>
+          <p id="lead">The agent wants to keep a draft. Swap the buttons while it thinks.</p>
+        </div>
+        <button id="start">↻　Replay</button>
+      </div>
+      <div id="arena">
+        <div class="field">
+          <div class="target">
+            <span id="objective">GOAL</span> <b id="goal">Keep the draft</b
+            ><time id="elapsed"></time>
+          </div>
+          <div class="lanes">
+            <article id="once">
+              <div class="name"><span>01</span><b id="onceHead">Single snapshot</b></div>
+              <div class="desktop"></div>
+              <div class="status"></div>
+            </article>
+            <article id="live">
+              <div class="name"><span>02</span><b>Open Skydive</b></div>
+              <div class="desktop"></div>
+              <div class="status"></div>
+            </article>
+          </div>
+          <div id="meter">
+            <span id="bufferTitle">Frame buffer</span>
+            <div id="frames" aria-hidden="true"></div>
+            <div id="stats"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <label class="range"
+            ><span id="delay">Model delay</span
+            ><input type="range" id="latency" value="900" min="150" max="2400" step="50" /><output
+              id="ms"
+              for="latency"
+              >900 ms</output
+            ></label
+          >
+          <label class="check"
+            ><input id="auto" type="checkbox" checked /><span id="sw">Swap at 500 ms</span></label
+          >
+          <div class="buttons">
+            <button id="flip">Swap now</button><button id="stop">Stop</button>
+          </div>
+        </div>
+      </div>
+      <div id="readback" aria-live="polite"></div>
+      <details>
+        <summary id="trail">Inspect the turn log</summary>
+        <div id="events"></div>
+      </details>
+      <div class="below">
+        <div>
+          <b id="how">Try a faster response</b>
+          <p id="tip">
+            Set the delay below 400 ms and replay. Both finish before the swap. During slower runs,
+            try swapping twice.
+          </p>
+        </div>
+        <div>
+          <b id="scope">Simulated, on your device</b>
+          <p id="limits">
+            Both lanes use one clock and one synthetic layout. No LLM, screen access or real clicks.
+            Playback runs at ¼ speed.
+          </p>
+        </div>
+      </div>
+      <footer>
+        <span id="foot">Independent project · MIT</span
+        ><a id="source" href="https://github.com/Hangyaun/open-skydive#try-it">Run on a Mac ↗</a>
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
